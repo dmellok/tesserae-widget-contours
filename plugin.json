@@ -1,0 +1,104 @@
+{
+  "tesserae_compat": "1.x",
+  "name": "Contours",
+  "version": "0.1.0",
+  "kind": "widget",
+  "description": "Full-bleed, slowly drifting topographic sheet: nested contour lines of an imaginary terrain, drawn like a fine survey map. A heavier index contour every fifth line, elevation figures set along the lines, spot heights on the summits, graticule ticks and a thin river in the main valley. The same country persists across refreshes, slightly changed each time, and in live mode the lines breathe and slide. Nine palettes from sepia survey paper and bathymetric blues to pure black-on-white line work for 1-bit panels; plain lines, hypsometric tints or hachures; and a no-gradient mode for clean e-ink dithering.",
+  "icon": "ph-mountains",
+  "supports": {
+    "sizes": ["xs", "sm", "md", "lg"]
+  },
+  "cell_options": [
+    {
+      "name": "palette",
+      "type": "select",
+      "label": "Palette",
+      "default": "survey",
+      "choices": [
+        { "value": "survey", "label": "Survey (cream paper, sepia lines)" },
+        { "value": "ocean", "label": "Ocean (bathymetric blues)" },
+        { "value": "forest", "label": "Forest" },
+        { "value": "dusk", "label": "Dusk" },
+        { "value": "blueprint", "label": "Blueprint (white on deep blue)" },
+        { "value": "night", "label": "Night" },
+        { "value": "ink", "label": "Ink (black on white, 1-bit friendly)" },
+        { "value": "gray", "label": "Grayscale" },
+        { "value": "bwry", "label": "BWRY (tag panels)" }
+      ]
+    },
+    {
+      "name": "density",
+      "type": "select",
+      "label": "Contour density",
+      "default": "medium",
+      "choices": [
+        { "value": "sparse", "label": "Sparse (40 m interval)" },
+        { "value": "medium", "label": "Medium (20 m interval)" },
+        { "value": "dense", "label": "Dense (10 m interval)" }
+      ]
+    },
+    {
+      "name": "style",
+      "type": "select",
+      "label": "Style",
+      "default": "lines",
+      "choices": [
+        { "value": "lines", "label": "Contour lines" },
+        { "value": "bands", "label": "Filled hypsometric bands" },
+        { "value": "hachures", "label": "Hachures" }
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "select",
+      "label": "Motion",
+      "default": "gentle",
+      "choices": [
+        { "value": "calm", "label": "Calm" },
+        { "value": "gentle", "label": "Gentle" },
+        { "value": "lively", "label": "Lively" }
+      ]
+    },
+    {
+      "name": "seed",
+      "type": "string",
+      "label": "Sheet seed (same seed = same country)",
+      "default": ""
+    },
+    {
+      "name": "labels",
+      "type": "boolean",
+      "label": "Elevation figures and spot heights",
+      "default": true
+    },
+    {
+      "name": "river",
+      "type": "boolean",
+      "label": "River",
+      "default": true
+    },
+    {
+      "name": "grid",
+      "type": "boolean",
+      "label": "Graticule ticks",
+      "default": true
+    },
+    {
+      "name": "gradients",
+      "type": "boolean",
+      "label": "Gradients (relief shading, paper tooth)",
+      "default": true
+    }
+  ],
+  "fragments": [
+    { "id": "tile", "label": "Map tile", "w": 240, "h": 240 }
+  ],
+  "data_schema": {
+    "fields": [
+      { "name": "now_min", "type": "num", "label": "Minutes since epoch" }
+    ],
+    "sample": {
+      "now_min": 29812345
+    }
+  }
+}
